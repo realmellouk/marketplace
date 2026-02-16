@@ -1,0 +1,2530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>local closet · fashion marketplace</title>
+    <style>
+        /* === ENHANCED DESIGN SYSTEM === */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+
+        :root {
+            --primary: #2c2c2c;
+            --secondary: #f5f1ed;
+            --accent: #d4a574;
+            --text: #1a1a1a;
+            --text-light: #666;
+            --border: #e5e5e5;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --success: #4a9d5f;
+            --error: #c94545;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--secondary);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* === HEADER === */
+        .site-header {
+            background: var(--white);
+            box-shadow: 0 2px 20px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+            color: var(--primary);
+        }
+
+        .logo-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: -4px;
+        }
+
+        .search-wrapper {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 14px 50px 14px 20px;
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.95rem;
+            background: var(--white);
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 4px 16px rgba(212, 165, 116, 0.15);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .header-btn {
+            background: var(--white);
+            border: 2px solid var(--border);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .header-btn:hover {
+            background: var(--secondary);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .header-btn.primary {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .header-btn.primary:hover {
+            background: #1a1a1a;
+        }
+
+        .badge {
+            background: var(--accent);
+            color: var(--white);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* === NAVIGATION === */
+        .main-nav {
+            border-top: 1px solid var(--border);
+            padding: 16px 0;
+            display: flex;
+            gap: 32px;
+            overflow-x: auto;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        /* === USER INFO BANNER === */
+        .user-banner {
+            background: linear-gradient(135deg, var(--accent), #c49563);
+            color: var(--white);
+            padding: 12px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* === HERO === */
+        .hero {
+            background: linear-gradient(135deg, #f5f1ed 0%, #e8dfd5 100%);
+            border-radius: 24px;
+            margin: 40px 0;
+            padding: 80px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* === CARDS === */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 32px;
+            margin: 40px 0;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            animation: cardAppear 0.6s ease backwards;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .product-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .product-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .product-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .product-card:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .product-card:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .card-img {
+            transform: scale(1.05);
+        }
+
+        .wishlist-heart {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--white);
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px var(--shadow);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .wishlist-heart:hover {
+            transform: scale(1.1);
+        }
+
+        .wishlist-heart.active {
+            color: #e74c3c;
+            animation: heartBeat 0.5s ease;
+        }
+
+        @keyframes heartBeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .card-info {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+            color: var(--primary);
+        }
+
+        .store-badge {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .store-badge:hover {
+            color: var(--accent);
+        }
+
+        .stars {
+            color: var(--accent);
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin: 8px 0;
+        }
+
+        .card-price {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin: 12px 0;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 24px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .btn:hover {
+            background: #1a1a1a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn.secondary {
+            background: var(--secondary);
+            color: var(--primary);
+            border: 2px solid var(--border);
+        }
+
+        .btn.secondary:hover {
+            background: var(--white);
+            border-color: var(--accent);
+        }
+
+        /* === AUTH FORMS === */
+        .auth-container {
+            max-width: 480px;
+            margin: 60px auto;
+            background: var(--white);
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 8px 40px var(--shadow);
+            animation: fadeIn 0.6s ease;
+        }
+
+        .auth-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 32px;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(212, 165, 116, 0.15);
+        }
+
+        .form-error {
+            color: var(--error);
+            font-size: 0.85rem;
+            margin-top: 6px;
+        }
+
+        .form-link {
+            text-align: center;
+            margin-top: 24px;
+            color: var(--text-light);
+        }
+
+        .form-link a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .form-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* === FILTERS === */
+        .filters-section {
+            margin: 32px 0;
+        }
+
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .filter-btn {
+            background: var(--white);
+            border: 2px solid var(--border);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent);
+            background: var(--secondary);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .price-filter {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            background: var(--white);
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: 2px solid var(--border);
+        }
+
+        .price-filter input {
+            width: 80px;
+            padding: 8px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        /* === ORDERS & CHECKOUT === */
+        .order-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .order-card:hover {
+            transform: translateX(8px);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .order-id {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .order-status {
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .order-status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .order-status.delivered {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .order-items {
+            margin: 16px 0;
+        }
+
+        .order-item {
+            display: flex;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item img {
+            width: 60px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .checkout-container {
+            max-width: 900px;
+            margin: 40px auto;
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 32px;
+        }
+
+        .checkout-section {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+            color: var(--primary);
+        }
+
+        /* === EMPTY STATES === */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-title {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .empty-text {
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+
+        /* === LOADING SPINNER === */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* === ALERT MESSAGES === */
+        .alert {
+            position: fixed;
+            top: 100px;
+            right: 32px;
+            background: var(--white);
+            padding: 20px 24px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px var(--shadow);
+            z-index: 9999;
+            animation: slideInRight 0.4s ease;
+            max-width: 400px;
+            border-left: 4px solid var(--accent);
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .alert.success {
+            border-left-color: var(--success);
+        }
+
+        .alert.error {
+            border-left-color: var(--error);
+        }
+
+        /* === SELLER DASHBOARD === */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 32px 0;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px var(--shadow);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 20px;
+            }
+
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-container {
+                padding: 32px 24px;
+            }
+
+            .header-top {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-wrapper {
+                max-width: 100%;
+            }
+        }
+
+        /* === STORE CARDS === */
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 32px;
+            margin: 40px 0;
+        }
+
+        .store-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px 32px;
+            text-align: center;
+            box-shadow: 0 4px 20px var(--shadow);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+        }
+
+        .store-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .store-logo {
+            font-size: 4rem;
+            margin-bottom: 16px;
+        }
+
+        .store-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .store-desc {
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .store-count {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* === DETAIL PAGE === */
+        .detail-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin: 60px 0;
+            background: var(--white);
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 8px 40px var(--shadow);
+        }
+
+        .detail-img {
+            width: 100%;
+            border-radius: 16px;
+            object-fit: cover;
+        }
+
+        .detail-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .detail-price {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .detail-desc {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin: 24px 0;
+        }
+
+        @media (max-width: 968px) {
+            .detail-container {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+        }
+
+        /* === CART ROW === */
+        .cart-row {
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 20px var(--shadow);
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .cart-item-info {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex: 1;
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .cart-controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .qty-input {
+            width: 70px;
+            padding: 8px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .total-section {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px var(--shadow);
+            margin-top: 32px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+        }
+
+        .total-amount {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* === PAYMENT OPTIONS === */
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .payment-option {
+            background: var(--white);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .payment-option:hover {
+            border-color: var(--accent);
+            background: var(--secondary);
+        }
+
+        .payment-option.selected {
+            border-color: var(--accent);
+            background: var(--secondary);
+            box-shadow: 0 4px 16px rgba(212, 165, 116, 0.2);
+        }
+
+        .payment-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        /* === ACCESS DENIED === */
+        .access-denied {
+            text-align: center;
+            padding: 100px 20px;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .access-icon {
+            font-size: 5rem;
+            margin-bottom: 24px;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Alert Container -->
+    <div id="alertContainer"></div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <!-- User Banner (if logged in) -->
+        <div id="userBanner"></div>
+
+        <div class="container">
+            <div class="header-top">
+                <div class="logo"
+                    onclick="navigateTo(currentUser && currentUser.role === 'seller' ? 'dashboard' : 'home')">
+                    <h1>Local Closet</h1>
+                    <div class="logo-subtitle">Fashion Marketplace</div>
+                </div>
+
+                <div class="search-wrapper">
+                    <input type="text" placeholder="Search products, stores..." class="search-bar" id="globalSearch"
+                        oninput="handleSearch()">
+                    <span class="search-icon">🔍</span>
+                </div>
+
+                <div class="header-actions" id="headerActions">
+                    <!-- Will be populated by JS -->
+                </div>
+            </div>
+
+            <nav class="main-nav" id="mainNav">
+                <!-- Will be populated by JS -->
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container" id="mainContent">
+        <!-- Will be populated by JS -->
+    </main>
+
+    <!-- Footer -->
+    <footer
+        style="margin-top: 80px; padding: 40px 0; border-top: 2px solid var(--border); text-align: center; color: var(--text-light);">
+        <div class="container">
+            <p style="font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 8px;">Local Closet</p>
+            <p style="font-size: 0.9rem;">Small shops, big style. © 2024</p>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== STATE MANAGEMENT ====================
+        const stores = [
+            { id: 'store1', name: 'Urban Feet', description: 'Sneakers & streetwear from local artists', logo: '👟' },
+            { id: 'store2', name: 'Elegant Essentials', description: 'Minimal accessories and timeless bags', logo: '👜' },
+            { id: 'store3', name: 'Coastal Vibe', description: 'Linen shirts, dresses and summer style', logo: '🌊' },
+            { id: 'store4', name: 'Vintage Threads', description: 'Curated vintage clothing and retro pieces', logo: '🕰️' },
+            { id: 'store5', name: 'Active Life', description: 'Athletic wear and performance gear', logo: '⚡' },
+            { id: 'store6', name: 'Denim Co.', description: 'Premium denim and casual wear', logo: '👖' },
+            { id: 'store7', name: 'Luxe Jewelry', description: 'Handcrafted jewelry and fine accessories', logo: '💎' },
+            { id: 'store8', name: 'Street Culture', description: 'Urban fashion and limited edition drops', logo: '🎨' },
+            { id: 'store9', name: 'Classic Tailors', description: 'Formal wear and tailored suits', logo: '👔' },
+            { id: 'store10', name: 'Boho Boutique', description: 'Bohemian style and artisan crafts', logo: '🌸' }
+        ];
+
+        let allProducts = [
+            // Urban Feet (store1) - Sneakers & Streetwear
+            { id: 'p1', name: 'Canvas Sneakers', price: 49, category: 'Shoes', img: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=500&fit=crop', description: 'Off-white canvas sneakers with rubber sole. True to size.', storeId: 'store1', rating: 4 },
+            { id: 'p7', name: 'High-Top Sneakers', price: 89, category: 'Shoes', img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=500&fit=crop', description: 'Classic high-top design with premium materials.', storeId: 'store1', rating: 5 },
+            { id: 'p8', name: 'Running Shoes', price: 95, category: 'Shoes', img: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&h=500&fit=crop', description: 'Lightweight running shoes with superior cushioning.', storeId: 'store1', rating: 4 },
+            { id: 'p9', name: 'Street Hoodie', price: 65, category: 'Men', img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&h=500&fit=crop', description: 'Urban streetwear hoodie with bold graphics.', storeId: 'store1', rating: 5 },
+            { id: 'p10', name: 'Graphic T-Shirt', price: 35, category: 'Men', img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=500&fit=crop', description: 'Limited edition artist collaboration tee.', storeId: 'store1', rating: 4 },
+
+            // Elegant Essentials (store2) - Accessories & Bags
+            { id: 'p2', name: 'Leather Tote', price: 89, category: 'Accessories', img: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=400&h=500&fit=crop', description: 'Genuine leather tote bag, handcrafted with care.', storeId: 'store2', rating: 5 },
+            { id: 'p4', name: 'Silk Scarf', price: 29, category: 'Accessories', img: 'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=400&h=500&fit=crop', description: 'Soft patterned silk scarf with elegant design.', storeId: 'store2', rating: 4 },
+            { id: 'p11', name: 'Crossbody Bag', price: 75, category: 'Accessories', img: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&h=500&fit=crop', description: 'Compact crossbody bag perfect for daily use.', storeId: 'store2', rating: 5 },
+            { id: 'p12', name: 'Leather Wallet', price: 45, category: 'Accessories', img: 'https://images.unsplash.com/photo-1627123424574-724758594e93?w=400&h=500&fit=crop', description: 'Minimalist leather wallet with card slots.', storeId: 'store2', rating: 4 },
+            { id: 'p13', name: 'Belt', price: 39, category: 'Accessories', img: 'https://images.unsplash.com/photo-1624222247344-550fb60583f2?w=400&h=500&fit=crop', description: 'Classic leather belt with brass buckle.', storeId: 'store2', rating: 4 },
+
+            // Coastal Vibe (store3) - Summer Style
+            { id: 'p3', name: 'Linen Shirt', price: 39, category: 'Men', img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=500&fit=crop', description: 'Breathable linen shirt perfect for summer.', storeId: 'store3', rating: 3 },
+            { id: 'p5', name: 'Midi Dress', price: 59, category: 'Women', img: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&h=500&fit=crop', description: 'Floral midi dress with flowing silhouette.', storeId: 'store3', rating: 5 },
+            { id: 'p14', name: 'Beach Shorts', price: 32, category: 'Men', img: 'https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=400&h=500&fit=crop', description: 'Quick-dry beach shorts in vibrant colors.', storeId: 'store3', rating: 4 },
+            { id: 'p15', name: 'Maxi Dress', price: 68, category: 'Women', img: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400&h=500&fit=crop', description: 'Flowing maxi dress for summer evenings.', storeId: 'store3', rating: 5 },
+            { id: 'p16', name: 'Straw Hat', price: 28, category: 'Accessories', img: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400&h=500&fit=crop', description: 'Wide-brim straw hat for sun protection.', storeId: 'store3', rating: 4 },
+
+            // Vintage Threads (store4) - Vintage Clothing
+            { id: 'p17', name: 'Vintage Denim Jacket', price: 85, category: 'Men', img: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400&h=500&fit=crop', description: 'Classic 90s denim jacket with authentic wear.', storeId: 'store4', rating: 5 },
+            { id: 'p18', name: 'Retro T-Shirt', price: 28, category: 'Men', img: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=400&h=500&fit=crop', description: 'Vintage band tee from the 80s.', storeId: 'store4', rating: 4 },
+            { id: 'p19', name: 'Vintage Blazer', price: 95, category: 'Women', img: 'https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=400&h=500&fit=crop', description: 'Oversized vintage blazer in excellent condition.', storeId: 'store4', rating: 5 },
+            { id: 'p20', name: 'Floral Skirt', price: 42, category: 'Women', img: 'https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=400&h=500&fit=crop', description: 'Vintage floral midi skirt from the 70s.', storeId: 'store4', rating: 4 },
+            { id: 'p21', name: 'Leather Bomber', price: 125, category: 'Men', img: 'https://images.unsplash.com/photo-1520367691844-73bf3f681c82?w=400&h=500&fit=crop', description: 'Authentic leather bomber jacket.', storeId: 'store4', rating: 5 },
+
+            // Active Life (store5) - Athletic Wear
+            { id: 'p22', name: 'Sports Bra', price: 38, category: 'Women', img: 'https://images.unsplash.com/photo-1588117305388-c2631a279f82?w=400&h=500&fit=crop', description: 'High-support sports bra for intense workouts.', storeId: 'store5', rating: 5 },
+            { id: 'p23', name: 'Training Shorts', price: 35, category: 'Men', img: 'https://images.unsplash.com/photo-1591195120677-e6c2b9d5e2d8?w=400&h=500&fit=crop', description: 'Moisture-wicking training shorts.', storeId: 'store5', rating: 4 },
+            { id: 'p24', name: 'Yoga Leggings', price: 48, category: 'Women', img: 'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=400&h=500&fit=crop', description: 'High-waisted yoga leggings with pocket.', storeId: 'store5', rating: 5 },
+            { id: 'p25', name: 'Performance Tank', price: 32, category: 'Men', img: 'https://images.unsplash.com/photo-1622445275463-afa2ab738c34?w=400&h=500&fit=crop', description: 'Breathable performance tank top.', storeId: 'store5', rating: 4 },
+            { id: 'p26', name: 'Track Jacket', price: 65, category: 'Men', img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&h=500&fit=crop', description: 'Lightweight track jacket for warmups.', storeId: 'store5', rating: 4 },
+
+            // Denim Co. (store6) - Premium Denim
+            { id: 'p6', name: 'Leather Loafers', price: 79, category: 'Shoes', img: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=400&h=500&fit=crop', description: 'Classic leather loafers with cushioned insole.', storeId: 'store1', rating: 4 },
+            { id: 'p27', name: 'Slim Fit Jeans', price: 79, category: 'Men', img: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=500&fit=crop', description: 'Dark wash slim fit jeans with stretch.', storeId: 'store6', rating: 5 },
+            { id: 'p28', name: 'Wide Leg Jeans', price: 85, category: 'Women', img: 'https://images.unsplash.com/photo-1582418702059-97ebafb35d09?w=400&h=500&fit=crop', description: 'Vintage-inspired wide leg denim.', storeId: 'store6', rating: 5 },
+            { id: 'p29', name: 'Denim Shirt', price: 55, category: 'Men', img: 'https://images.unsplash.com/photo-1598032895397-b9b2bbecb6e7?w=400&h=500&fit=crop', description: 'Classic chambray denim shirt.', storeId: 'store6', rating: 4 },
+            { id: 'p30', name: 'Jean Jacket', price: 89, category: 'Women', img: 'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=400&h=500&fit=crop', description: 'Medium wash denim jacket, perfect fit.', storeId: 'store6', rating: 5 },
+            { id: 'p31', name: 'Black Jeans', price: 72, category: 'Men', img: 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400&h=500&fit=crop', description: 'Jet black jeans with tapered fit.', storeId: 'store6', rating: 4 },
+
+            // Luxe Jewelry (store7) - Jewelry & Fine Accessories
+            { id: 'p32', name: 'Gold Necklace', price: 120, category: 'Accessories', img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=500&fit=crop', description: 'Delicate gold chain necklace.', storeId: 'store7', rating: 5 },
+            { id: 'p33', name: 'Silver Bracelet', price: 85, category: 'Accessories', img: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&h=500&fit=crop', description: 'Handcrafted silver bracelet with intricate design.', storeId: 'store7', rating: 5 },
+            { id: 'p34', name: 'Hoop Earrings', price: 65, category: 'Accessories', img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&h=500&fit=crop', description: 'Classic gold hoop earrings.', storeId: 'store7', rating: 4 },
+            { id: 'p35', name: 'Statement Ring', price: 95, category: 'Accessories', img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400&h=500&fit=crop', description: 'Bold statement ring with gemstone.', storeId: 'store7', rating: 5 },
+            { id: 'p36', name: 'Pearl Necklace', price: 145, category: 'Accessories', img: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&h=500&fit=crop', description: 'Classic freshwater pearl necklace.', storeId: 'store7', rating: 5 },
+
+            // Street Culture (store8) - Urban Fashion
+            { id: 'p37', name: 'Bomber Jacket', price: 110, category: 'Men', img: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&h=500&fit=crop', description: 'Limited edition bomber with embroidery.', storeId: 'store8', rating: 5 },
+            { id: 'p38', name: 'Cargo Pants', price: 78, category: 'Men', img: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=400&h=500&fit=crop', description: 'Utility cargo pants with multiple pockets.', storeId: 'store8', rating: 4 },
+            { id: 'p39', name: 'Oversized Hoodie', price: 72, category: 'Women', img: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=400&h=500&fit=crop', description: 'Oversized streetwear hoodie.', storeId: 'store8', rating: 5 },
+            { id: 'p40', name: 'Bucket Hat', price: 32, category: 'Accessories', img: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400&h=500&fit=crop', description: 'Street style bucket hat.', storeId: 'store8', rating: 4 },
+            { id: 'p41', name: 'Chain Necklace', price: 45, category: 'Accessories', img: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&h=500&fit=crop', description: 'Chunky chain necklace, urban style.', storeId: 'store8', rating: 4 },
+
+            // Classic Tailors (store9) - Formal Wear
+            { id: 'p42', name: 'Navy Suit', price: 299, category: 'Men', img: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400&h=500&fit=crop', description: 'Two-piece navy suit, tailored fit.', storeId: 'store9', rating: 5 },
+            { id: 'p43', name: 'Dress Shirt', price: 65, category: 'Men', img: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&h=500&fit=crop', description: 'Crisp white dress shirt, premium cotton.', storeId: 'store9', rating: 5 },
+            { id: 'p44', name: 'Silk Tie', price: 38, category: 'Accessories', img: 'https://images.unsplash.com/photo-1589756823695-278bc8d6b95c?w=400&h=500&fit=crop', description: 'Elegant silk tie with subtle pattern.', storeId: 'store9', rating: 4 },
+            { id: 'p45', name: 'Blazer', price: 185, category: 'Women', img: 'https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=400&h=500&fit=crop', description: 'Professional blazer with perfect tailoring.', storeId: 'store9', rating: 5 },
+            { id: 'p46', name: 'Dress Shoes', price: 125, category: 'Shoes', img: 'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?w=400&h=500&fit=crop', description: 'Oxford dress shoes in black leather.', storeId: 'store9', rating: 5 },
+
+            // Boho Boutique (store10) - Bohemian Style
+            { id: 'p47', name: 'Flowy Blouse', price: 48, category: 'Women', img: 'https://images.unsplash.com/photo-1564584217132-2271feaeb3c5?w=400&h=500&fit=crop', description: 'Embroidered bohemian blouse.', storeId: 'store10', rating: 4 },
+            { id: 'p48', name: 'Wrap Skirt', price: 52, category: 'Women', img: 'https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=400&h=500&fit=crop', description: 'Colorful wrap skirt with tie detail.', storeId: 'store10', rating: 5 },
+            { id: 'p49', name: 'Fringe Bag', price: 68, category: 'Accessories', img: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=400&h=500&fit=crop', description: 'Suede bag with fringe detail.', storeId: 'store10', rating: 4 },
+            { id: 'p50', name: 'Beaded Necklace', price: 35, category: 'Accessories', img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=500&fit=crop', description: 'Handmade beaded necklace.', storeId: 'store10', rating: 4 },
+            { id: 'p51', name: 'Kimono Cardigan', price: 58, category: 'Women', img: 'https://images.unsplash.com/photo-1564584217132-2271feaeb3c5?w=400&h=500&fit=crop', description: 'Lightweight kimono with floral print.', storeId: 'store10', rating: 5 }
+        ];
+
+        // Load data from localStorage
+        let cart = JSON.parse(localStorage.getItem('localClosetCart')) || [];
+        let wishlist = JSON.parse(localStorage.getItem('localClosetWishlist')) || [];
+        let users = JSON.parse(localStorage.getItem('localClosetUsers')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('localClosetCurrentUser')) || null;
+        let orders = JSON.parse(localStorage.getItem('localClosetOrders')) || [];
+
+        // State
+        let currentPage = 'home';
+        let filters = {
+            category: 'All',
+            search: '',
+            minPrice: 0,
+            maxPrice: 1000,
+            store: 'All'
+        };
+
+        // ==================== UTILITY FUNCTIONS ====================
+        function saveToLocalStorage() {
+            localStorage.setItem('localClosetCart', JSON.stringify(cart));
+            localStorage.setItem('localClosetWishlist', JSON.stringify(wishlist));
+            localStorage.setItem('localClosetUsers', JSON.stringify(users));
+            localStorage.setItem('localClosetCurrentUser', JSON.stringify(currentUser));
+            localStorage.setItem('localClosetOrders', JSON.stringify(orders));
+        }
+
+        function showLoading() {
+            document.getElementById('loadingOverlay').style.display = 'flex';
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').style.display = 'none';
+        }
+
+        function showAlert(message, type = 'success') {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert ${type}`;
+            alertDiv.innerHTML = `
+        <div style="font-weight: 600; margin-bottom: 4px;">${type === 'success' ? '✓ Success' : '⚠ Error'}</div>
+        <div>${message}</div>
+      `;
+            document.getElementById('alertContainer').appendChild(alertDiv);
+
+            setTimeout(() => {
+                alertDiv.style.animation = 'slideInRight 0.4s ease reverse';
+                setTimeout(() => alertDiv.remove(), 400);
+            }, 3000);
+        }
+
+        function getStoreName(storeId) {
+            const store = stores.find(s => s.id === storeId);
+            return store ? store.name : 'Unknown Store';
+        }
+
+        function renderStars(rating = 3) {
+            const full = '★'.repeat(rating);
+            const empty = '☆'.repeat(5 - rating);
+            return `<div class="stars">${full}${empty}</div>`;
+        }
+
+        function updateCounts() {
+            const cartCount = cart.reduce((acc, item) => acc + (item.quantity || 1), 0);
+            const wishlistCount = wishlist.length;
+
+            document.querySelectorAll('.cart-count').forEach(el => {
+                el.textContent = cartCount;
+            });
+            document.querySelectorAll('.wishlist-count').forEach(el => {
+                el.textContent = wishlistCount;
+            });
+        }
+
+        // ==================== NAVIGATION ====================
+        function navigateTo(page, data = null) {
+            currentPage = page;
+            window.scrollTo(0, 0);
+            renderPage(page, data);
+            renderHeader();
+
+            // Update search bar to reflect current filter
+            const searchBar = document.getElementById('globalSearch');
+            if (searchBar) {
+                searchBar.value = filters.search || '';
+            }
+        }
+
+        function renderHeader() {
+            // User Banner
+            const userBanner = document.getElementById('userBanner');
+            if (currentUser) {
+                if (currentUser.role === 'seller') {
+                    userBanner.innerHTML = `
+            <div class="user-banner">
+              👋 Welcome, ${currentUser.name}! Managing your store dashboard
+            </div>
+          `;
+                } else {
+                    userBanner.innerHTML = `
+            <div class="user-banner">
+              Welcome back, ${currentUser.name}! Happy shopping 🛍️
+            </div>
+          `;
+                }
+            } else {
+                userBanner.innerHTML = '';
+            }
+
+            // Header Actions
+            const headerActions = document.getElementById('headerActions');
+            if (currentUser) {
+                if (currentUser.role === 'buyer') {
+                    headerActions.innerHTML = `
+            <button class="header-btn" onclick="navigateTo('wishlist')">
+              ❤️ Wishlist <span class="badge wishlist-count">${wishlist.length}</span>
+            </button>
+            <button class="header-btn" onclick="navigateTo('cart')">
+              🛒 Cart <span class="badge cart-count">${cart.reduce((a, i) => a + (i.quantity || 1), 0)}</span>
+            </button>
+            <button class="header-btn primary" onclick="logout()">
+              Logout
+            </button>
+          `;
+                } else {
+                    headerActions.innerHTML = `
+            <button class="header-btn primary" onclick="logout()">
+              Logout
+            </button>
+          `;
+                }
+            } else {
+                headerActions.innerHTML = `
+          <button class="header-btn" onclick="navigateTo('login')">
+            Login
+          </button>
+          <button class="header-btn primary" onclick="navigateTo('signup')">
+            Sign Up
+          </button>
+        `;
+            }
+
+            // Main Navigation
+            const mainNav = document.getElementById('mainNav');
+            let navLinks = '';
+
+            if (currentUser && currentUser.role === 'seller') {
+                // Seller-specific navigation - minimal and focused
+                navLinks = `
+          <a href="#" class="nav-link ${currentPage === 'dashboard' ? 'active' : ''}" onclick="event.preventDefault(); navigateTo('dashboard')">Dashboard</a>
+          <a href="#" class="nav-link ${currentPage === 'orders' ? 'active' : ''}" onclick="event.preventDefault(); navigateTo('orders')">Orders</a>
+        `;
+            } else {
+                // Buyer and guest navigation
+                navLinks = `
+          <a href="#" class="nav-link ${currentPage === 'home' ? 'active' : ''}" onclick="event.preventDefault(); navigateTo('home')">Home</a>
+          <a href="#" class="nav-link ${currentPage === 'stores' ? 'active' : ''}" onclick="event.preventDefault(); navigateTo('stores')">Stores</a>
+          <a href="#" class="nav-link ${currentPage === 'products' ? 'active' : ''}" onclick="event.preventDefault(); navigateTo('products')">Products</a>
+        `;
+
+                if (currentUser && currentUser.role === 'buyer') {
+                    navLinks += `<a href="#" class="nav-link ${currentPage === 'orders' ? 'active' : ''}" onclick="event.preventDefault(); navigateTo('orders')">My Orders</a>`;
+                }
+            }
+
+            mainNav.innerHTML = navLinks;
+        }
+
+        // ==================== AUTHENTICATION ====================
+        function renderSignup() {
+            return `
+        <div class="auth-container">
+          <h2 class="auth-title">Create Account</h2>
+          <form onsubmit="handleSignup(event)">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-input" id="signupName" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" id="signupEmail" required>
+              <div class="form-error" id="emailError"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input type="password" class="form-input" id="signupPassword" required>
+              <div class="form-error" id="passwordError"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">I am a...</label>
+              <select class="form-select" id="signupRole" required>
+                <option value="buyer">Buyer - Browse and shop</option>
+                <option value="seller">Seller - Sell my products</option>
+              </select>
+            </div>
+            <button type="submit" class="btn">Create Account</button>
+          </form>
+          <div class="form-link">
+            Already have an account? <a href="#" onclick="event.preventDefault(); navigateTo('login')">Login</a>
+          </div>
+        </div>
+      `;
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const role = document.getElementById('signupRole').value;
+
+            // Validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById('emailError').textContent = 'Please enter a valid email';
+                return;
+            }
+
+            if (password.length < 6) {
+                document.getElementById('passwordError').textContent = 'Password must be at least 6 characters';
+                return;
+            }
+
+            // Check if user exists
+            if (users.find(u => u.email === email)) {
+                showAlert('Email already registered', 'error');
+                return;
+            }
+
+            // Create user
+            const newUser = {
+                id: 'user_' + Date.now(),
+                name,
+                email,
+                password,
+                role
+            };
+
+            users.push(newUser);
+            currentUser = newUser;
+            saveToLocalStorage();
+
+            showAlert('Account created successfully!');
+
+            // Redirect based on role
+            setTimeout(() => {
+                if (role === 'seller') {
+                    navigateTo('dashboard');
+                } else {
+                    navigateTo('home');
+                }
+            }, 1000);
+        }
+
+        function renderLogin() {
+            return `
+        <div class="auth-container">
+          <h2 class="auth-title">Welcome Back</h2>
+          <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" id="loginEmail" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input type="password" class="form-input" id="loginPassword" required>
+              <div class="form-error" id="loginError"></div>
+            </div>
+            <button type="submit" class="btn">Login</button>
+          </form>
+          <div class="form-link">
+            Don't have an account? <a href="#" onclick="event.preventDefault(); navigateTo('signup')">Sign up</a>
+          </div>
+        </div>
+      `;
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (!user) {
+                document.getElementById('loginError').textContent = 'Invalid email or password';
+                return;
+            }
+
+            currentUser = user;
+            saveToLocalStorage();
+
+            showAlert('Logged in successfully!');
+
+            // Redirect based on role
+            setTimeout(() => {
+                if (user.role === 'seller') {
+                    navigateTo('dashboard');
+                } else {
+                    navigateTo('home');
+                }
+            }, 1000);
+        }
+
+        function logout() {
+            const wasSeller = currentUser && currentUser.role === 'seller';
+            currentUser = null;
+            saveToLocalStorage();
+            showAlert('Logged out successfully');
+
+            // Sellers go to login, buyers go to home
+            if (wasSeller) {
+                navigateTo('login');
+            } else {
+                navigateTo('home');
+            }
+        }
+
+        // ==================== PRODUCT FUNCTIONS ====================
+        function toggleWishlist(productId) {
+            if (!currentUser) {
+                showAlert('Please login to add to wishlist', 'error');
+                return;
+            }
+
+            if (currentUser.role !== 'buyer') {
+                showAlert('Only buyers can use wishlist', 'error');
+                return;
+            }
+
+            const index = wishlist.indexOf(productId);
+            if (index > -1) {
+                wishlist.splice(index, 1);
+                showAlert('Removed from wishlist');
+            } else {
+                wishlist.push(productId);
+                showAlert('Added to wishlist');
+            }
+
+            saveToLocalStorage();
+            updateCounts();
+            renderPage(currentPage);
+        }
+
+        function addToCart(productId) {
+            if (!currentUser) {
+                showAlert('Please login to add to cart', 'error');
+                return;
+            }
+
+            if (currentUser.role !== 'buyer') {
+                showAlert('Only buyers can add to cart', 'error');
+                return;
+            }
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity = (existingItem.quantity || 1) + 1;
+            } else {
+                cart.push({ id: productId, quantity: 1 });
+            }
+
+            saveToLocalStorage();
+            updateCounts();
+            showAlert('Added to cart');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveToLocalStorage();
+            updateCounts();
+            navigateTo('cart');
+        }
+
+        function updateCartQuantity(index, quantity) {
+            const qty = parseInt(quantity) || 1;
+            if (qty < 1) return;
+            cart[index].quantity = qty;
+            saveToLocalStorage();
+            updateCounts();
+            navigateTo('cart');
+        }
+
+        function renderProductCard(product) {
+            const isInWishlist = wishlist.includes(product.id);
+            const canInteract = currentUser && currentUser.role === 'buyer';
+
+            return `
+        <div class="product-card">
+          <img src="${product.img}" alt="${product.name}" class="card-img" loading="lazy">
+          ${canInteract ? `
+            <div class="wishlist-heart ${isInWishlist ? 'active' : ''}" 
+                 onclick="event.stopPropagation(); toggleWishlist('${product.id}')">
+              ❤️
+            </div>
+          ` : ''}
+          <div class="card-info">
+            <div class="card-title">${product.name}</div>
+            <a href="#" class="store-badge" 
+               onclick="event.preventDefault(); navigateTo('store', '${product.storeId}')">
+              ${getStoreName(product.storeId)}
+            </a>
+            ${renderStars(product.rating)}
+            <div class="card-price">$${product.price}</div>
+            <button class="btn secondary" onclick="navigateTo('product', '${product.id}')">
+              View Details
+            </button>
+            ${canInteract ? `
+              <button class="btn" onclick="event.stopPropagation(); addToCart('${product.id}')">
+                Add to Cart
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+        }
+
+        function getFilteredProducts() {
+            return allProducts.filter(product => {
+                const matchesCategory = filters.category === 'All' || product.category === filters.category;
+
+                // Enhanced search: check product name, description, and store name
+                const searchLower = filters.search.toLowerCase();
+                const matchesSearch =
+                    product.name.toLowerCase().includes(searchLower) ||
+                    product.description.toLowerCase().includes(searchLower) ||
+                    getStoreName(product.storeId).toLowerCase().includes(searchLower);
+
+                const matchesPrice = product.price >= filters.minPrice && product.price <= filters.maxPrice;
+                const matchesStore = filters.store === 'All' || product.storeId === filters.store;
+
+                return matchesCategory && matchesSearch && matchesPrice && matchesStore;
+            });
+        }
+
+        function handleSearch() {
+            const searchValue = document.getElementById('globalSearch').value.trim();
+            filters.search = searchValue;
+
+            // If there's a search term, navigate to products page to show results
+            if (searchValue.length > 0) {
+                navigateTo('products');
+            } else if (currentPage === 'products' || currentPage === 'home') {
+                renderPage(currentPage);
+            }
+        }
+
+        // ==================== PAGE RENDERS ====================
+        function renderPage(page, data = null) {
+            const main = document.getElementById('mainContent');
+
+            // Redirect sellers away from shopping pages
+            if (currentUser && currentUser.role === 'seller') {
+                if (['home', 'stores', 'products', 'store', 'product', 'cart', 'wishlist', 'checkout'].includes(page)) {
+                    page = 'dashboard';
+                }
+            }
+
+            switch (page) {
+                case 'home':
+                    main.innerHTML = renderHome();
+                    break;
+                case 'products':
+                    main.innerHTML = renderProducts();
+                    break;
+                case 'stores':
+                    main.innerHTML = renderStores();
+                    break;
+                case 'store':
+                    main.innerHTML = renderStorePage(data);
+                    break;
+                case 'product':
+                    main.innerHTML = renderProductDetail(data);
+                    break;
+                case 'cart':
+                    main.innerHTML = renderCart();
+                    break;
+                case 'wishlist':
+                    main.innerHTML = renderWishlist();
+                    break;
+                case 'checkout':
+                    main.innerHTML = renderCheckout();
+                    break;
+                case 'orders':
+                    main.innerHTML = renderOrders();
+                    break;
+                case 'dashboard':
+                    main.innerHTML = renderDashboard();
+                    break;
+                case 'signup':
+                    main.innerHTML = renderSignup();
+                    break;
+                case 'login':
+                    main.innerHTML = renderLogin();
+                    break;
+                default:
+                    main.innerHTML = renderHome();
+            }
+        }
+
+        function renderHome() {
+            // If there's a search, show filtered results instead of just featured
+            const featured = filters.search ? getFilteredProducts() : allProducts.slice(0, 12);
+
+            return `
+        <section class="hero">
+          <h1>Fresh Looks, Local Shops</h1>
+          <p>Discover unique fashion from nearby store owners</p>
+        </section>
+
+        ${filters.search ? `
+          <h2 class="section-title">Search Results for "${filters.search}"</h2>
+          ${featured.length === 0 ? `
+            <div class="empty-state">
+              <div class="empty-icon">🔍</div>
+              <div class="empty-title">No results found</div>
+              <div class="empty-text">Try a different search term</div>
+              <button class="btn" onclick="filters.search = ''; document.getElementById('globalSearch').value = ''; navigateTo('home')" style="max-width: 200px; margin-top: 24px;">
+                Clear Search
+              </button>
+            </div>
+          ` : `
+            <div class="product-grid">
+              ${featured.map(p => renderProductCard(p)).join('')}
+            </div>
+            <div style="text-align: center; margin: 40px 0;">
+              <button class="btn secondary" onclick="filters.search = ''; document.getElementById('globalSearch').value = ''; navigateTo('home')" style="max-width: 200px;">
+                Clear Search
+              </button>
+            </div>
+          `}
+        ` : `
+          <h2 class="section-title">Featured Products</h2>
+          <div class="product-grid">
+            ${featured.map(p => renderProductCard(p)).join('')}
+          </div>
+
+          <div style="text-align: center; margin: 40px 0;">
+            <button class="btn" onclick="navigateTo('products')" style="max-width: 300px; margin-right: 12px;">
+              Browse All Products →
+            </button>
+            <button class="btn secondary" onclick="navigateTo('stores')" style="max-width: 300px;">
+              Explore Stores
+            </button>
+          </div>
+        `}
+      `;
+        }
+
+        function renderProducts() {
+            const filtered = getFilteredProducts();
+            const hasActiveFilters = filters.category !== 'All' || filters.search !== '' || filters.store !== 'All' || filters.minPrice > 0 || filters.maxPrice < 1000;
+
+            return `
+        <h2 class="section-title">All Products</h2>
+
+        ${hasActiveFilters && filtered.length > 0 ? `
+          <div style="background: var(--secondary); padding: 12px 20px; border-radius: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+            <span style="color: var(--text-light);">
+              Showing ${filtered.length} of ${allProducts.length} products
+            </span>
+            <button class="btn secondary" onclick="clearAllFilters()" style="width: auto; padding: 8px 20px; margin: 0;">
+              Clear All Filters
+            </button>
+          </div>
+        ` : ''}
+
+        <div class="filters-section">
+          <div class="filter-row">
+            <button class="filter-btn ${filters.category === 'All' ? 'active' : ''}" 
+                    onclick="filters.category = 'All'; navigateTo('products')">All</button>
+            <button class="filter-btn ${filters.category === 'Men' ? 'active' : ''}" 
+                    onclick="filters.category = 'Men'; navigateTo('products')">Men</button>
+            <button class="filter-btn ${filters.category === 'Women' ? 'active' : ''}" 
+                    onclick="filters.category = 'Women'; navigateTo('products')">Women</button>
+            <button class="filter-btn ${filters.category === 'Shoes' ? 'active' : ''}" 
+                    onclick="filters.category = 'Shoes'; navigateTo('products')">Shoes</button>
+            <button class="filter-btn ${filters.category === 'Accessories' ? 'active' : ''}" 
+                    onclick="filters.category = 'Accessories'; navigateTo('products')">Accessories</button>
+          </div>
+
+          <div class="filter-row">
+            <div class="price-filter">
+              <span>Price: $</span>
+              <input type="number" value="${filters.minPrice}" 
+                     onchange="filters.minPrice = parseInt(this.value) || 0; navigateTo('products')" 
+                     min="0">
+              <span>to $</span>
+              <input type="number" value="${filters.maxPrice}" 
+                     onchange="filters.maxPrice = parseInt(this.value) || 1000; navigateTo('products')" 
+                     min="0">
+            </div>
+
+            <select class="form-select" style="width: auto;" 
+                    onchange="filters.store = this.value; navigateTo('products')">
+              <option value="All">All Stores</option>
+              ${stores.map(s => `
+                <option value="${s.id}" ${filters.store === s.id ? 'selected' : ''}>
+                  ${s.name}
+                </option>
+              `).join('')}
+            </select>
+          </div>
+        </div>
+
+        ${filtered.length === 0 ? `
+          <div class="empty-state">
+            <div class="empty-icon">🔍</div>
+            <div class="empty-title">No products found</div>
+            <div class="empty-text">Try adjusting your filters or search term</div>
+            <button class="btn" onclick="clearAllFilters()" style="max-width: 200px; margin-top: 24px;">
+              Clear Filters
+            </button>
+          </div>
+        ` : `
+          <div class="product-grid">
+            ${filtered.map(p => renderProductCard(p)).join('')}
+          </div>
+        `}
+      `;
+        }
+
+        // Helper function to clear all filters
+        function clearAllFilters() {
+            filters.category = 'All';
+            filters.search = '';
+            filters.minPrice = 0;
+            filters.maxPrice = 1000;
+            filters.store = 'All';
+            document.getElementById('globalSearch').value = '';
+            navigateTo('products');
+        }
+
+        function renderStores() {
+            return `
+        <h2 class="section-title">Local Shops</h2>
+        
+        <div class="store-grid">
+          ${stores.map(store => {
+                const productCount = allProducts.filter(p => p.storeId === store.id).length;
+                return `
+              <div class="store-card" onclick="navigateTo('store', '${store.id}')">
+                <div class="store-logo">${store.logo}</div>
+                <div class="store-name">${store.name}</div>
+                <div class="store-desc">${store.description}</div>
+                <div class="store-count">${productCount} Products</div>
+              </div>
+            `;
+            }).join('')}
+        </div>
+      `;
+        }
+
+        function renderStorePage(storeId) {
+            const store = stores.find(s => s.id === storeId);
+            if (!store) return renderStores();
+
+            const storeProducts = allProducts.filter(p => p.storeId === storeId);
+
+            return `
+        <button class="btn secondary" onclick="navigateTo('stores')" style="max-width: 200px; margin-bottom: 24px;">
+          ← Back to Stores
+        </button>
+
+        <div style="display: flex; align-items: center; gap: 24px; margin: 32px 0; background: var(--white); padding: 40px; border-radius: 24px; box-shadow: 0 4px 20px var(--shadow);">
+          <div class="store-logo" style="font-size: 5rem;">${store.logo}</div>
+          <div>
+            <h1 class="section-title" style="margin: 0;">${store.name}</h1>
+            <p style="color: var(--text-light); font-size: 1.1rem;">${store.description}</p>
+          </div>
+        </div>
+
+        <h2 class="section-title">Products from this store</h2>
+
+        ${storeProducts.length === 0 ? `
+          <div class="empty-state">
+            <div class="empty-icon">📦</div>
+            <div class="empty-title">No products yet</div>
+            <div class="empty-text">This store hasn't added any products</div>
+          </div>
+        ` : `
+          <div class="product-grid">
+            ${storeProducts.map(p => renderProductCard(p)).join('')}
+          </div>
+        `}
+      `;
+        }
+
+        function renderProductDetail(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (!product) return renderProducts();
+
+            const store = stores.find(s => s.id === product.storeId);
+            const canInteract = currentUser && currentUser.role === 'buyer';
+
+            return `
+        <button class="btn secondary" onclick="navigateTo('products')" style="max-width: 200px; margin-bottom: 24px;">
+          ← Back to Products
+        </button>
+
+        <div class="detail-container">
+          <div>
+            <img src="${product.img}" alt="${product.name}" class="detail-img">
+          </div>
+          <div>
+            <h1 class="detail-title">${product.name}</h1>
+            <a href="#" class="store-badge" style="font-size: 1rem;" 
+               onclick="event.preventDefault(); navigateTo('store', '${product.storeId}')">
+              ${store?.name || 'Store'}
+            </a>
+            ${renderStars(product.rating)}
+            <div class="detail-price">$${product.price}</div>
+            <p class="detail-desc">${product.description}</p>
+            ${canInteract ? `
+              <button class="btn" onclick="addToCart('${product.id}')" style="max-width: 300px;">
+                Add to Cart
+              </button>
+              <button class="btn secondary" onclick="toggleWishlist('${product.id}')" style="max-width: 300px;">
+                ${wishlist.includes(product.id) ? '❤️ Remove from' : '🤍 Add to'} Wishlist
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+        }
+
+        function renderCart() {
+            if (!currentUser || currentUser.role !== 'buyer') {
+                return `
+          <div class="access-denied">
+            <div class="access-icon">🔒</div>
+            <h2>Access Denied</h2>
+            <p>Please login as a buyer to access your cart.</p>
+            <button class="btn" onclick="navigateTo('login')" style="max-width: 200px; margin: 24px auto;">
+              Login
+            </button>
+          </div>
+        `;
+            }
+
+            if (cart.length === 0) {
+                return `
+          <div class="empty-state">
+            <div class="empty-icon">🛒</div>
+            <div class="empty-title">Your cart is empty</div>
+            <div class="empty-text">Add some products to get started</div>
+            <button class="btn" onclick="navigateTo('products')" style="max-width: 200px; margin-top: 24px;">
+              Browse Products
+            </button>
+          </div>
+        `;
+            }
+
+            let total = 0;
+            const cartItems = cart.map((item, index) => {
+                const product = allProducts.find(p => p.id === item.id);
+                if (!product) return '';
+
+                const subtotal = product.price * (item.quantity || 1);
+                total += subtotal;
+
+                return `
+          <div class="cart-row">
+            <div class="cart-item-info">
+              <img src="${product.img}" alt="${product.name}" class="cart-item-img">
+              <div>
+                <div style="font-weight: 600; margin-bottom: 4px;">${product.name}</div>
+                <div style="color: var(--text-light); font-size: 0.9rem;">
+                  ${getStoreName(product.storeId)} • $${product.price}
+                </div>
+              </div>
+            </div>
+            <div class="cart-controls">
+              <input type="number" 
+                     class="qty-input" 
+                     value="${item.quantity || 1}" 
+                     min="1"
+                     onchange="updateCartQuantity(${index}, this.value)">
+              <span style="font-weight: 600; min-width: 80px; text-align: right;">
+                $${subtotal}
+              </span>
+              <button class="btn secondary" onclick="removeFromCart(${index})" style="width: auto; padding: 10px 20px;">
+                Remove
+              </button>
+            </div>
+          </div>
+        `;
+            }).join('');
+
+            return `
+        <h2 class="section-title">Shopping Cart</h2>
+        ${cartItems}
+        
+        <div class="total-section">
+          <div class="total-row">
+            <span>Subtotal:</span>
+            <span style="font-weight: 600;">$${total}</span>
+          </div>
+          <div class="total-row">
+            <span>Shipping:</span>
+            <span style="font-weight: 600;">FREE</span>
+          </div>
+          <div style="border-top: 2px solid var(--border); margin: 20px 0; padding-top: 20px;">
+            <div class="total-row" style="font-size: 1.5rem;">
+              <span style="font-family: 'Playfair Display', serif;">Total:</span>
+              <span class="total-amount">$${total}</span>
+            </div>
+          </div>
+          <button class="btn" onclick="navigateTo('checkout')">
+            Proceed to Checkout
+          </button>
+        </div>
+      `;
+        }
+
+        function renderWishlist() {
+            if (!currentUser || currentUser.role !== 'buyer') {
+                return `
+          <div class="access-denied">
+            <div class="access-icon">🔒</div>
+            <h2>Access Denied</h2>
+            <p>Please login as a buyer to access your wishlist.</p>
+            <button class="btn" onclick="navigateTo('login')" style="max-width: 200px; margin: 24px auto;">
+              Login
+            </button>
+          </div>
+        `;
+            }
+
+            const wishlistProducts = allProducts.filter(p => wishlist.includes(p.id));
+
+            if (wishlistProducts.length === 0) {
+                return `
+          <div class="empty-state">
+            <div class="empty-icon">❤️</div>
+            <div class="empty-title">Your wishlist is empty</div>
+            <div class="empty-text">Save your favorite items here</div>
+            <button class="btn" onclick="navigateTo('products')" style="max-width: 200px; margin-top: 24px;">
+              Browse Products
+            </button>
+          </div>
+        `;
+            }
+
+            return `
+        <h2 class="section-title">My Wishlist</h2>
+        <div class="product-grid">
+          ${wishlistProducts.map(p => renderProductCard(p)).join('')}
+        </div>
+      `;
+        }
+
+        function renderCheckout() {
+            if (!currentUser || currentUser.role !== 'buyer') {
+                return `
+          <div class="access-denied">
+            <div class="access-icon">🔒</div>
+            <h2>Access Denied</h2>
+            <p>Please login as a buyer to checkout.</p>
+            <button class="btn" onclick="navigateTo('login')" style="max-width: 200px; margin: 24px auto;">
+              Login
+            </button>
+          </div>
+        `;
+            }
+
+            if (cart.length === 0) {
+                navigateTo('cart');
+                return '';
+            }
+
+            let total = 0;
+            const orderSummary = cart.map(item => {
+                const product = allProducts.find(p => p.id === item.id);
+                if (!product) return '';
+                const subtotal = product.price * (item.quantity || 1);
+                total += subtotal;
+                return `
+          <div class="order-item">
+            <img src="${product.img}" alt="${product.name}">
+            <div style="flex: 1;">
+              <div style="font-weight: 600;">${product.name}</div>
+              <div style="color: var(--text-light); font-size: 0.9rem;">
+                Qty: ${item.quantity} × $${product.price}
+              </div>
+            </div>
+            <div style="font-weight: 600;">$${subtotal}</div>
+          </div>
+        `;
+            }).join('');
+
+            return `
+        <h2 class="section-title">Checkout</h2>
+
+        <div class="checkout-grid">
+          <div class="checkout-section">
+            <h3 style="font-size: 1.3rem; margin-bottom: 24px;">Shipping Information</h3>
+            <form id="checkoutForm" onsubmit="handleCheckout(event)">
+              <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-input" id="shippingName" required value="${currentUser.name}">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-input" id="shippingPhone" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Address</label>
+                <input type="text" class="form-input" id="shippingAddress" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">City</label>
+                <input type="text" class="form-input" id="shippingCity" required>
+              </div>
+
+              <h3 style="font-size: 1.3rem; margin: 32px 0 24px;">Payment Method</h3>
+              <div class="payment-options">
+                <label class="payment-option selected" onclick="selectPayment(this, 'cod')">
+                  <input type="radio" name="payment" value="cod" checked style="display: none;">
+                  <div class="payment-icon">💵</div>
+                  <div style="font-weight: 500;">Cash on Delivery</div>
+                </label>
+                <label class="payment-option" onclick="selectPayment(this, 'card')">
+                  <input type="radio" name="payment" value="card" style="display: none;">
+                  <div class="payment-icon">💳</div>
+                  <div style="font-weight: 500;">Card (Demo)</div>
+                </label>
+              </div>
+
+              <button type="submit" class="btn" style="margin-top: 32px;">
+                Place Order
+              </button>
+            </form>
+          </div>
+
+          <div class="checkout-section">
+            <h3 style="font-size: 1.3rem; margin-bottom: 24px;">Order Summary</h3>
+            <div class="order-items">
+              ${orderSummary}
+            </div>
+            <div style="border-top: 2px solid var(--border); margin-top: 24px; padding-top: 24px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                <span>Subtotal:</span>
+                <span style="font-weight: 600;">$${total}</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                <span>Shipping:</span>
+                <span style="font-weight: 600; color: var(--success);">FREE</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 1.5rem; margin-top: 20px;">
+                <span style="font-family: 'Playfair Display', serif;">Total:</span>
+                <span style="font-weight: 600; color: var(--accent);">$${total}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+        }
+
+        function selectPayment(element, method) {
+            document.querySelectorAll('.payment-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            element.querySelector('input').checked = true;
+        }
+
+        function handleCheckout(event) {
+            event.preventDefault();
+
+            showLoading();
+
+            const orderData = {
+                id: 'order_' + Date.now(),
+                buyerId: currentUser.id,
+                items: cart.map(item => {
+                    const product = allProducts.find(p => p.id === item.id);
+                    return {
+                        productId: item.id,
+                        productName: product.name,
+                        price: product.price,
+                        quantity: item.quantity,
+                        storeId: product.storeId,
+                        image: product.img
+                    };
+                }),
+                total: cart.reduce((acc, item) => {
+                    const product = allProducts.find(p => p.id === item.id);
+                    return acc + (product.price * item.quantity);
+                }, 0),
+                shipping: {
+                    name: document.getElementById('shippingName').value,
+                    phone: document.getElementById('shippingPhone').value,
+                    address: document.getElementById('shippingAddress').value,
+                    city: document.getElementById('shippingCity').value
+                },
+                payment: document.querySelector('input[name="payment"]:checked').value,
+                status: 'Pending',
+                date: new Date().toISOString()
+            };
+
+            orders.push(orderData);
+            cart = [];
+            saveToLocalStorage();
+            updateCounts();
+
+            setTimeout(() => {
+                hideLoading();
+                showAlert('Order placed successfully!');
+                navigateTo('orders');
+            }, 1500);
+        }
+
+        function renderOrders() {
+            if (!currentUser) {
+                return `
+          <div class="access-denied">
+            <div class="access-icon">🔒</div>
+            <h2>Access Denied</h2>
+            <p>Please login to view your orders.</p>
+            <button class="btn" onclick="navigateTo('login')" style="max-width: 200px; margin: 24px auto;">
+              Login
+            </button>
+          </div>
+        `;
+            }
+
+            let userOrders;
+            if (currentUser.role === 'buyer') {
+                userOrders = orders.filter(o => o.buyerId === currentUser.id);
+            } else {
+                // Seller sees orders containing their products
+                userOrders = orders.filter(order =>
+                    order.items.some(item => {
+                        const product = allProducts.find(p => p.id === item.productId);
+                        return product && product.storeId && stores.some(s => s.id === product.storeId);
+                    })
+                );
+            }
+
+            if (userOrders.length === 0) {
+                return `
+          <div class="empty-state">
+            <div class="empty-icon">📦</div>
+            <div class="empty-title">No orders yet</div>
+            <div class="empty-text">${currentUser.role === 'buyer' ? 'Start shopping to create your first order' : 'No orders for your products yet'}</div>
+            ${currentUser.role === 'buyer' ? `
+              <button class="btn" onclick="navigateTo('products')" style="max-width: 200px; margin-top: 24px;">
+                Browse Products
+              </button>
+            ` : ''}
+          </div>
+        `;
+            }
+
+            return `
+        <h2 class="section-title">${currentUser.role === 'buyer' ? 'My Orders' : 'Store Orders'}</h2>
+        ${userOrders.map(order => `
+          <div class="order-card">
+            <div class="order-header">
+              <div>
+                <div class="order-id">Order #${order.id.slice(-8)}</div>
+                <div style="color: var(--text-light); font-size: 0.9rem; margin-top: 4px;">
+                  ${new Date(order.date).toLocaleDateString()}
+                </div>
+              </div>
+              <div class="order-status ${order.status.toLowerCase()}">
+                ${order.status}
+              </div>
+            </div>
+
+            <div class="order-items">
+              ${order.items.map(item => `
+                <div class="order-item">
+                  <img src="${item.image}" alt="${item.productName}">
+                  <div style="flex: 1;">
+                    <div style="font-weight: 600;">${item.productName}</div>
+                    <div style="color: var(--text-light); font-size: 0.9rem;">
+                      Qty: ${item.quantity} × $${item.price}
+                      ${currentUser.role === 'seller' ? ` • ${getStoreName(item.storeId)}` : ''}
+                    </div>
+                  </div>
+                  <div style="font-weight: 600;">$${item.price * item.quantity}</div>
+                </div>
+              `).join('')}
+            </div>
+
+            ${currentUser.role === 'buyer' && order.shipping ? `
+              <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+                <div style="font-weight: 500; margin-bottom: 8px;">Shipping to:</div>
+                <div style="color: var(--text-light); font-size: 0.9rem;">
+                  ${order.shipping.name}<br>
+                  ${order.shipping.address}, ${order.shipping.city}<br>
+                  ${order.shipping.phone}
+                </div>
+              </div>
+            ` : ''}
+
+            <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-weight: 500;">Total:</span>
+              <span style="font-size: 1.5rem; font-weight: 600; color: var(--accent);">$${order.total}</span>
+            </div>
+          </div>
+        `).join('')}
+      `;
+        }
+
+        function renderDashboard() {
+            if (!currentUser || currentUser.role !== 'seller') {
+                return `
+          <div class="access-denied">
+            <div class="access-icon">🔒</div>
+            <h2>Access Denied</h2>
+            <p>Please login as a seller to access the dashboard.</p>
+            <button class="btn" onclick="navigateTo('login')" style="max-width: 200px; margin: 24px auto;">
+              Login
+            </button>
+          </div>
+        `;
+            }
+
+            // Assign seller to a store based on their user ID (simple mapping)
+            // In a real app, this would be stored in the user object
+            let sellerStoreId = localStorage.getItem('seller_' + currentUser.id + '_store');
+
+            // If no store assigned, assign the first available one or let them choose
+            if (!sellerStoreId) {
+                sellerStoreId = stores[0].id;
+                localStorage.setItem('seller_' + currentUser.id + '_store', sellerStoreId);
+            }
+
+            const sellerStore = stores.find(s => s.id === sellerStoreId);
+            const sellerProducts = allProducts.filter(p => p.storeId === sellerStoreId);
+            const sellerOrders = orders.filter(o =>
+                o.items.some(item => sellerProducts.find(p => p.id === item.productId))
+            );
+
+            const totalRevenue = sellerOrders.reduce((acc, o) => {
+                const relevantItems = o.items.filter(item =>
+                    sellerProducts.find(p => p.id === item.productId)
+                );
+                return acc + relevantItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            }, 0);
+
+            const pendingOrders = sellerOrders.filter(o => o.status === 'Pending').length;
+            const isNewSeller = sellerProducts.length === 0;
+
+            return `
+        ${isNewSeller ? `
+          <div style="background: linear-gradient(135deg, #f5f1ed 0%, #e8dfd5 100%); border-radius: 24px; padding: 60px 40px; text-align: center; margin-bottom: 40px; position: relative; overflow: hidden;">
+            <div style="position: absolute; top: -50px; right: -50px; font-size: 200px; opacity: 0.1;">${sellerStore.logo}</div>
+            <h1 style="font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 16px; position: relative; z-index: 1;">
+              Welcome to Your Store!
+            </h1>
+            <p style="font-size: 1.3rem; color: var(--text-light); margin-bottom: 32px; position: relative; z-index: 1;">
+              You're all set to start selling on Local Closet
+            </p>
+            <div style="background: var(--white); border-radius: 16px; padding: 32px; max-width: 600px; margin: 0 auto; text-align: left; position: relative; z-index: 1;">
+              <h3 style="font-size: 1.3rem; margin-bottom: 20px; color: var(--primary);">🚀 Getting Started</h3>
+              <div style="display: flex; flex-direction: column; gap: 16px;">
+                <div style="display: flex; gap: 16px; align-items: start;">
+                  <div style="background: var(--secondary); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 600; color: var(--accent);">1</div>
+                  <div>
+                    <strong>Add Your First Product</strong>
+                    <p style="color: var(--text-light); font-size: 0.95rem; margin: 4px 0 0;">Use the form below to list your first item. Include clear photos and detailed descriptions.</p>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 16px; align-items: start;">
+                  <div style="background: var(--secondary); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 600; color: var(--accent);">2</div>
+                  <div>
+                    <strong>Track Your Orders</strong>
+                    <p style="color: var(--text-light); font-size: 0.95rem; margin: 4px 0 0;">Monitor sales through the Orders tab. You'll see customer details and order status.</p>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 16px; align-items: start;">
+                  <div style="background: var(--secondary); width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-weight: 600; color: var(--accent);">3</div>
+                  <div>
+                    <strong>Manage Your Inventory</strong>
+                    <p style="color: var(--text-light); font-size: 0.95rem; margin: 4px 0 0;">Edit prices, update descriptions, and remove sold items from your dashboard.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ` : `
+          <div style="background: var(--white); border-radius: 24px; padding: 40px; margin-bottom: 32px; box-shadow: 0 4px 20px var(--shadow);">
+            <div style="display: flex; align-items: center; gap: 24px; margin-bottom: 24px; flex-wrap: wrap;">
+              <div style="font-size: 4rem;">${sellerStore.logo}</div>
+              <div style="flex: 1;">
+                <h2 class="section-title" style="margin: 0;">${sellerStore.name}</h2>
+                <p style="color: var(--text-light); font-size: 1.1rem;">${sellerStore.description}</p>
+              </div>
+            </div>
+            
+            <div style="background: var(--secondary); padding: 16px 24px; border-radius: 12px; border-left: 4px solid var(--accent);">
+              <p style="margin: 0; color: var(--text-light);">
+                <strong>Your Store:</strong> You're managing this store and all its products. Add new items below and track your orders.
+              </p>
+            </div>
+          </div>
+        `}
+
+        <div class="dashboard-stats">
+          <div class="stat-card">
+            <div class="stat-value">${sellerProducts.length}</div>
+            <div class="stat-label">Total Products</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">${sellerOrders.length}</div>
+            <div class="stat-label">Total Orders</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">${pendingOrders}</div>
+            <div class="stat-label">Pending Orders</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">$${totalRevenue}</div>
+            <div class="stat-label">Total Revenue</div>
+          </div>
+        </div>
+
+        <div class="checkout-section" style="margin-top: 40px;">
+          <h3 style="font-size: 1.5rem; margin-bottom: 24px;">➕ Add New Product</h3>
+          <form onsubmit="handleAddProduct(event)" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="form-group">
+              <label class="form-label">Product Name</label>
+              <input type="text" class="form-input" id="productName" required placeholder="e.g., Classic White Sneakers">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Price ($)</label>
+              <input type="number" class="form-input" id="productPrice" required min="0" step="0.01" placeholder="49.99">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Category</label>
+              <select class="form-select" id="productCategory" required>
+                <option value="Men">Men</option>
+                <option value="Women">Women</option>
+                <option value="Shoes">Shoes</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Image URL</label>
+              <input type="url" class="form-input" id="productImage" required placeholder="https://images.unsplash.com/...">
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+              <label class="form-label">Description</label>
+              <textarea class="form-textarea" id="productDescription" rows="3" required placeholder="Describe your product in detail..."></textarea>
+            </div>
+            <button type="submit" class="btn" style="grid-column: span 2;">
+              ${isNewSeller ? '🎉 Add Your First Product' : 'Add Product to ' + sellerStore.name}
+            </button>
+          </form>
+        </div>
+
+        <h3 style="font-size: 1.5rem; margin: 48px 0 24px;">📦 My Products (${sellerProducts.length})</h3>
+        ${sellerProducts.length === 0 ? `
+          <div class="empty-state">
+            <div class="empty-icon">📦</div>
+            <div class="empty-title">No products yet</div>
+            <div class="empty-text">Add your first product using the form above to start selling</div>
+          </div>
+        ` : `
+          <div class="product-grid">
+            ${sellerProducts.map(product => `
+              <div class="product-card">
+                <img src="${product.img}" alt="${product.name}" class="card-img">
+                <div class="card-info">
+                  <div class="card-title">${product.name}</div>
+                  <div style="color: var(--text-light); font-size: 0.9rem; margin: 4px 0;">${product.category}</div>
+                  ${renderStars(product.rating)}
+                  <div class="card-price">$${product.price}</div>
+                  <button class="btn secondary" onclick="editProduct('${product.id}')">
+                    ✏️ Edit
+                  </button>
+                  <button class="btn" style="background: var(--error); margin-top: 8px;" onclick="deleteProduct('${product.id}')">
+                    🗑️ Delete
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `}
+      `;
+        }
+
+        function handleAddProduct(event) {
+            event.preventDefault();
+
+            // Get seller's store
+            const sellerStoreId = localStorage.getItem('seller_' + currentUser.id + '_store') || stores[0].id;
+
+            const newProduct = {
+                id: 'p_' + Date.now(),
+                name: document.getElementById('productName').value,
+                price: parseFloat(document.getElementById('productPrice').value),
+                category: document.getElementById('productCategory').value,
+                img: document.getElementById('productImage').value,
+                description: document.getElementById('productDescription').value,
+                storeId: sellerStoreId,
+                rating: Math.floor(Math.random() * 3) + 3
+            };
+
+            allProducts.push(newProduct);
+            showAlert('Product added successfully!');
+
+            // Clear form
+            document.getElementById('productName').value = '';
+            document.getElementById('productPrice').value = '';
+            document.getElementById('productImage').value = '';
+            document.getElementById('productDescription').value = '';
+
+            navigateTo('dashboard');
+        }
+
+        function editProduct(productId) {
+            // Simple edit - for now just show an alert
+            // You could enhance this with a modal or inline editing
+            const product = allProducts.find(p => p.id === productId);
+            if (product) {
+                const newPrice = prompt('Enter new price for ' + product.name, product.price);
+                if (newPrice && !isNaN(newPrice)) {
+                    product.price = parseFloat(newPrice);
+                    showAlert('Product updated!');
+                    navigateTo('dashboard');
+                }
+            }
+        }
+
+        function deleteProduct(productId) {
+            if (confirm('Are you sure you want to delete this product? This action cannot be undone.')) {
+                allProducts = allProducts.filter(p => p.id !== productId);
+                cart = cart.filter(c => c.id !== productId);
+                wishlist = wishlist.filter(w => w !== productId);
+                saveToLocalStorage();
+                updateCounts();
+                showAlert('Product deleted');
+                navigateTo('dashboard');
+            }
+        }
+
+        // ==================== INITIALIZATION ====================
+        function init() {
+            renderHeader();
+
+            // Load appropriate page based on user role
+            if (currentUser) {
+                if (currentUser.role === 'seller') {
+                    navigateTo('dashboard');
+                } else {
+                    navigateTo('home');
+                }
+            } else {
+                navigateTo('home');
+            }
+
+            updateCounts();
+        }
+
+        // Start the app
+        window.onload = init;
+    </script>
+</body>
+
+</html>

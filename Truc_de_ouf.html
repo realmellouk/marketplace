@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE MARKET | Editorial Fashion</title>
+    <link rel="stylesheet" href="don't touch please/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" style="cursor: pointer;">LUXE MARKET
+        </div>
+        <div class="nav-search buyer-only guest-only">
+            <input type="text" id="search-input" placeholder="Search products...">
+            <button id="search-btn">
+                <svg viewBox="0 0 24 24" width="0" height="20">
+                    <path fill="currentColor"
+                        d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                </svg>
+            </button>
+        </div>
+        <div class="nav-links">
+            <a href="#" id="nav-collections" class="buyer-only guest-only">Collections</a>
+            <a href="#" id="nav-wishlist" class="buyer-only">Wishlist (<span id="wishlist-count">0</span>)</a>
+            <a href="#" id="nav-seller" class="seller-only" style="display: none;">Dashboard</a>
+            <a href="#" id="nav-auth" class="auth-trigger">Sign In</a>
+            <a href="#" id="nav-cart" class="buyer-only">Bag (<span id="cart-count">0</span>)</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="reveal-text">The <span class="italic">New</span> Standard.</h1>
+            <p>Curated high-fashion from independent ateliers.</p>
+            <button class="btn-gold" id="hero-cta">Shop the Collection</button>
+        </div>
+        <div class="hero-overlay"></div>
+    </section>
+
+    <!-- Wishlist Page -->
+    <section class="wishlist-page" id="wishlist-section" style="display: none;">
+        <div class="wishlist-container">
+            <h1 class="serif">Your Wishlist</h1>
+            <div class="wishlist-grid" id="wishlist-grid">
+                <p class="wishlist-empty">Your wishlist is empty</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Page -->
+    <section class="checkout-page" id="checkout-section" style="display: none;">
+        <div class="checkout-container">
+            <h1 class="serif">Checkout</h1>
+
+            <div class="checkout-grid">
+                <!-- Shipping Information -->
+                <div class="checkout-form-section">
+                    <h2 class="serif">Shipping Information</h2>
+                    <form class="checkout-form" id="checkout-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input type="text" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input type="text" name="lastName" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" name="phone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Address</label>
+                            <input type="text" name="address" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" name="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Postal Code</label>
+                                <input type="text" name="postal" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Country</label>
+                            <input type="text" name="country" required>
+                        </div>
+
+                        <h2 class="serif" style="margin-top: 2rem;">Payment Information</h2>
+
+                        <div class="form-group">
+                            <label>Card Number</label>
+                            <input type="text" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19"
+                                required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Expiry Date</label>
+                                <input type="text" name="expiry" placeholder="MM/YY" maxlength="5" required>
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" name="cvv" placeholder="123" maxlength="3" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-gold btn-place-order">Place Order</button>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <h2 class="serif">Order Summary</h2>
+                    <div class="summary-items" id="checkout-items"></div>
+                    <div class="summary-totals">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span id="checkout-subtotal">$0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping</span>
+                            <span>Free</span>
+                        </div>
+                        <div class="summary-row summary-total">
+                            <span>Total</span>
+                            <span id="checkout-total">$0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Container -->
+    <section class="shop-container" id="shop-section">
+        <div class="section-header">
+            <h2 class="serif">Trending Now</h2>
+            <div class="section-controls">
+                <select id="sort-select" class="sort-select">
+                    <option value="featured">Featured</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="newest">Newest First</option>
+                    <option value="name">Name: A-Z</option>
+                </select>
+                <button class="btn-filter-mobile" id="mobile-filter-trigger">
+                    <span>Filter</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="shop-layout">
+            <!-- Filters Sidebar -->
+            <aside class="filters-sidebar" id="filters-sidebar">
+                <div class="filter-header">
+                    <h3>Refine</h3>
+                    <button class="filter-close" id="filter-close">&times;</button>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Category</h4>
+                    <div class="filter-options" id="filter-category"></div>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Brand</h4>
+                    <div class="filter-options" id="filter-brand"></div>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Price Range</h4>
+                    <div class="filter-options" id="filter-price">
+                        <label><input type="radio" name="price" value="all" checked> All</label>
+                        <label><input type="radio" name="price" value="0-500"> Under $500</label>
+                        <label><input type="radio" name="price" value="500-1000"> $500 - $1,000</label>
+                        <label><input type="radio" name="price" value="1000-2000"> $1,000 - $2,000</label>
+                        <label><input type="radio" name="price" value="2000+"> Over $2,000</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Size</h4>
+                    <div class="filter-options" id="filter-size"></div>
+                </div>
+
+                <button class="btn-gold btn-filter-apply" id="apply-filters">Apply Filters</button>
+            </aside>
+
+            <!-- Product Grid -->
+            <div class="product-grid" id="product-grid">
+                <!-- Products rendered dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Seller Dashboard -->
+    <section class="seller-dashboard" id="seller-dashboard" style="display: none;">
+        <div class="dashboard-sidebar">
+            <div class="dashboard-logo">LUXE SELLER</div>
+            <nav class="dashboard-nav">
+                <a href="#" class="active" data-view="overview">Overview</a>
+                <a href="#" data-view="products">My Products</a>
+                <a href="#" data-view="add-product">Add Product</a>
+                <a href="#" id="exit-dashboard">Exit Dashboard</a>
+            </nav>
+        </div>
+
+        <div class="dashboard-content">
+            <!-- Overview -->
+            <div class="dashboard-view" id="view-overview">
+                <h1 class="serif">Dashboard Overview</h1>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">My Products Listed</span>
+                        <span class="stat-value" id="stat-products">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Revenue (Mock)</span>
+                        <span class="stat-value">$12,450</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Orders (Mock)</span>
+                        <span class="stat-value">47</span>
+                    </div>
+                </div>
+                <div class="chart-placeholder">
+                    <p>Revenue Chart Placeholder</p>
+                </div>
+            </div>
+
+            <!-- My Products -->
+            <div class="dashboard-view" id="view-products" style="display: none;">
+                <h1 class="serif">My Products</h1>
+                <div class="products-table-wrapper">
+                    <table class="products-table" id="seller-products-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Brand</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="seller-products-body"></tbody>
+                    </table>
+                    <div class="no-products" id="no-products" style="display: none;">
+                        <p>You haven't added any products yet. Use "Add Product" to create your first listing.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Product -->
+            <div class="dashboard-view" id="view-add-product" style="display: none;">
+                <h1 class="serif">Add New Product</h1>
+                <form class="product-form" id="add-product-form">
+                    <div class="form-group">
+                        <label>Brand</label>
+                        <input type="text" name="brand" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Product Name</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select name="category" required>
+                            <option value="dresses">Dresses</option>
+                            <option value="blazers">Blazers</option>
+                            <option value="accessories">Accessories</option>
+                            <option value="footwear">Footwear</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Price ($)</label>
+                        <input type="number" name="price" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Image URL</label>
+                        <input type="url" name="image" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea name="description" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Sizes (comma-separated)</label>
+                        <input type="text" name="sizes" placeholder="XS,S,M,L,XL" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Colors (comma-separated)</label>
+                        <input type="text" name="colors" placeholder="Black,White,Beige" required>
+                    </div>
+                    <button type="submit" class="btn-gold">Add Product</button>
+                </form>
+            </div>
+
+            <!-- Edit Product -->
+            <div class="dashboard-view" id="view-edit-product" style="display: none;">
+                <h1 class="serif">Edit Product</h1>
+                <form class="product-form" id="edit-product-form">
+                    <input type="hidden" name="productId" id="edit-product-id">
+                    <div class="form-group">
+                        <label>Brand</label>
+                        <input type="text" name="brand" id="edit-brand" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Product Name</label>
+                        <input type="text" name="name" id="edit-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select name="category" id="edit-category" required>
+                            <option value="dresses">Dresses</option>
+                            <option value="blazers">Blazers</option>
+                            <option value="accessories">Accessories</option>
+                            <option value="footwear">Footwear</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Price ($)</label>
+                        <input type="number" name="price" id="edit-price" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Image URL</label>
+                        <input type="url" name="image" id="edit-image" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea name="description" id="edit-description" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Sizes (comma-separated)</label>
+                        <input type="text" name="sizes" id="edit-sizes" placeholder="XS,S,M,L,XL" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Colors (comma-separated)</label>
+                        <input type="text" name="colors" id="edit-colors" placeholder="Black,White,Beige" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-gold">Save Changes</button>
+                        <button type="button" class="btn-cancel" id="cancel-edit">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick View Modal -->
+    <div class="modal-overlay" id="quick-view-modal">
+        <div class="modal-content quick-view-content">
+            <button class="modal-close" id="close-quick-view">&times;</button>
+            <div class="modal-grid">
+                <div class="modal-images">
+                    <img src="" alt="" class="modal-main-image" id="modal-main-image">
+                    <div class="modal-thumbnails" id="modal-thumbnails"></div>
+                </div>
+                <div class="modal-details">
+                    <span class="modal-brand" id="modal-brand"></span>
+                    <h2 class="modal-title serif" id="modal-title"></h2>
+                    <p class="modal-price" id="modal-price"></p>
+                    <p class="modal-description" id="modal-description"></p>
+
+                    <div class="modal-options">
+                        <div class="option-group">
+                            <label>Size</label>
+                            <div class="size-selector" id="size-selector"></div>
+                        </div>
+                        <div class="option-group">
+                            <label>Color</label>
+                            <div class="color-selector" id="color-selector"></div>
+                        </div>
+                        <div class="option-group">
+                            <label>Quantity</label>
+                            <div class="quantity-selector">
+                                <button class="qty-btn" id="qty-minus">−</button>
+                                <input type="number" id="qty-input" value="1" min="1" readonly>
+                                <button class="qty-btn" id="qty-plus">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-feedback" id="modal-feedback"></div>
+                    <button class="btn-gold btn-add-to-bag" id="add-to-bag">Add to Bag</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Shopping Bag</h3>
+            <button class="cart-close" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="cart-empty">Your bag is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span class="cart-total-price" id="cart-total">$0</span>
+            </div>
+            <button class="btn-gold btn-checkout" id="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-content auth-content">
+            <button class="modal-close" id="close-auth">&times;</button>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Sign In</button>
+                <button class="auth-tab" data-tab="signup">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form class="auth-form" id="login-form">
+                <h2 class="serif">Welcome Back</h2>
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn-gold">Sign In</button>
+            </form>
+
+            <!-- Signup Form -->
+            <form class="auth-form" id="signup-form" style="display: none;">
+                <h2 class="serif">Create Account</h2>
+                <div class="form-group">
+                    <input type="text" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Password" required>
+                </div>
+                <div class="form-group">
+                    <label class="role-selector">
+                        <input type="radio" name="role" value="buyer" checked>
+                        <span>Buyer</span>
+                    </label>
+                    <label class="role-selector">
+                        <input type="radio" name="role" value="seller">
+                        <span>Seller</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn-gold">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div class="modal-overlay" id="order-confirmation-modal">
+        <div class="modal-content confirmation-content">
+            <div class="confirmation-icon">✓</div>
+            <h2 class="serif">Order Confirmed!</h2>
+            <p>Your order has been successfully placed.</p>
+            <p class="order-number">Order #<span id="order-number"></span></p>
+            <button class="btn-gold" id="continue-shopping">Continue Shopping</button>
+        </div>
+    </div>
+
+    <script src="don't touch please/script.js"></script>
+</body>
+
+</html>
